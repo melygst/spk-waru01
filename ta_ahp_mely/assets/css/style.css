@@ -1,0 +1,813 @@
+/*
+ * File: style.css
+ * Deskripsi: File stylesheet utama untuk aplikasi SPK AHP.
+ * Author: Melly Gusti Mawarni (Direvisi)
+ */
+
+/* -------------------------------------------------------------------------- */
+/*  1. Variabel Global & Reset CSS                                            */
+/* -------------------------------------------------------------------------- */
+
+:root {
+    --primary-color: #4e73df;
+    --primary-hover: #2e59d9;
+    --secondary-color: #858796;
+    --light-color: #f8f9fc;
+    --dark-color: #5a5c69;
+    --success-color: #1cc88a;
+    --info-color: #36b9cc;
+    --warning-color: #f6c23e;
+    --danger-color: #e74a3b;
+    --purple-color: #6f42c1;
+    --green-color: #1cc88a;
+    --orange-color: #fd7e14;
+    --sidebar-bg: #4e73df;
+    --sidebar-width: 240px;
+    --topbar-height: 70px;
+    --font-family: 'Poppins', sans-serif;
+    --border-radius: 0.35rem;
+    --box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+}
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--dark-color);
+    background-color: var(--light-color);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: #3a3b45;
+    margin-bottom: 0.75rem;
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--primary-hover);
+}
+
+/* -------------------------------------------------------------------------- */
+/*  2. Layout & Structure                                                     */
+/* -------------------------------------------------------------------------- */
+
+.container {
+    padding-left: 15px;
+    padding-right: 15px;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 1200px;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--sidebar-width);
+    height: 100%;
+    background: var(--sidebar-bg);
+    color: white;
+    transition: all 0.3s ease;
+    z-index: 1001;
+}
+
+.main-content {
+    margin-left: var(--sidebar-width);
+    padding-top: var(--topbar-height);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    transition: margin-left 0.3s ease;
+}
+
+.main-content > .container {
+    padding-top: 20px;
+    padding-bottom: 20px;
+    flex-grow: 1;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  3. Sidebar Styles                                                         */
+/* -------------------------------------------------------------------------- */
+
+.sidebar-header {
+    padding: 15px 20px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    height: var(--topbar-height);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sidebar-brand {
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sidebar-logo {
+    height: 40px;
+    width: 40px;
+}
+
+.sidebar-brand i {
+    margin-right: 5px;
+}
+
+.sidebar-menu {
+    list-style: none;
+    padding: 10px 0;
+}
+
+.sidebar-menu .menu-header {
+    padding: 10px 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.sidebar-menu .menu-item a {
+    display: block;
+    padding: 12px 20px;
+    color: rgba(255, 255, 255, 0.8);
+    transition: all 0.2s ease;
+    border-left: 3px solid transparent;
+}
+
+.sidebar-menu .menu-item a i {
+    margin-right: 10px;
+    width: 20px;
+    font-size: 15px;
+    text-align: center;
+    opacity: 0.8;
+}
+
+.sidebar-menu .menu-item a:hover,
+.sidebar-menu .menu-item.active a {
+    background-color: var(--primary-hover);
+    color: white;
+    border-left-color: #f6c23e;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  4. Topbar Styles                                                          */
+/* -------------------------------------------------------------------------- */
+
+.topbar {
+    background-color: white;
+    height: var(--topbar-height);
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e3e6f0;
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: var(--sidebar-width);
+    z-index: 1000;
+    transition: left 0.3s ease;
+}
+
+.topbar-center .page-title {
+    font-size: 1.25rem;
+    font-weight: 500;
+    margin: 0;
+    color: #3a3b45;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* User Dropdown */
+.user-dropdown {
+    position: relative;
+}
+
+.user-btn {
+    display: flex;
+    align-items: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    gap: 10px;
+}
+
+.user-name-short {
+    font-size: 14px;
+    color: var(--secondary-color);
+}
+
+.user-btn i {
+    color: var(--secondary-color);
+    font-size: 12px;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% + 15px);
+    right: 0;
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    min-width: 200px;
+    z-index: 1002;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.2s ease;
+}
+
+.user-dropdown.open .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-header {
+    padding: 15px;
+    border-bottom: 1px solid #e3e6f0;
+}
+
+.dropdown-header strong {
+    color: #3a3b45;
+}
+
+.dropdown-menu a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 15px;
+    font-size: 14px;
+    color: var(--dark-color);
+}
+
+.dropdown-menu a:hover {
+    background-color: var(--light-color);
+}
+
+.dropdown-menu a i {
+    width: 16px;
+    color: var(--secondary-color);
+}
+
+.logout-link {
+    border-top: 1px solid #e3e6f0;
+}
+.logout-link:hover {
+    color: var(--danger-color);
+}
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sidebar-toggle {
+    background: none;
+    border: none;
+    color: var(--secondary-color);
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 0;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  5. Form Styles                                                            */
+/* -------------------------------------------------------------------------- */
+
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    font-size: 13px;
+}
+
+.form-control {
+    display: block;
+    width: 100%;
+    padding: 0.65rem 1rem;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #495057;
+    background-color: white;
+    background-clip: padding-box;
+    border: 1px solid #ced4da;
+    border-radius: var(--border-radius);
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.form-control:focus {
+    color: #495057;
+    background-color: white;
+    border-color: #80bdff;
+    outline: 0;
+    box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
+}
+
+select.form-control {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 16px 12px;
+    padding-right: 2.5rem;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  6. Button Styles                                                          */
+/* -------------------------------------------------------------------------- */
+
+.btn {
+    display: inline-block;
+    font-weight: 500;
+    color: white;
+    text-align: center;
+    vertical-align: middle;
+    cursor: pointer;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    background-color: transparent;
+    border: 1px solid transparent;
+    padding: 0.65rem 1.2rem;
+    font-size: 14px;
+    line-height: 1.5;
+    border-radius: var(--border-radius);
+    transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.btn:hover {
+    text-decoration: none;
+}
+
+/* Specific button colors */
+.btn-primary {
+    color: white;
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    color: white;
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+}
+
+.btn-danger {
+    color: white;
+    background-color: var(--danger-color);
+    border-color: var(--danger-color);
+}
+
+.btn-danger:hover {
+    color: white;
+    background-color: #c82333;
+    border-color: #bd2130;
+}
+
+.btn-success {
+    color: white;
+    background-color: var(--success-color);
+    border-color: var(--success-color);
+}
+
+.btn-success:hover {
+    color: white;
+    background-color: #218838;
+    border-color: #1e7e34;
+}
+
+.btn-info {
+    color: white;
+    background-color: var(--info-color);
+    border-color: var(--info-color);
+}
+
+.btn-info:hover {
+    color: white;
+    background-color: #138496;
+    border-color: #117a8b;
+}
+
+.btn-warning {
+    color: #1f2d3d;
+    background-color: var(--warning-color);
+    border-color: var(--warning-color);
+}
+
+.btn-warning:hover {
+    color: #1f2d3d;
+    background-color: #f4b619;
+    border-color: #f4b619;
+}
+
+.btn-secondary {
+    color: white;
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+}
+
+.btn-sm {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+}
+
+.btn-block {
+    display: block;
+    width: 100%;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  7. Table Styles                                                           */
+/* -------------------------------------------------------------------------- */
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-bottom: 1rem;
+    background-color: white;
+}
+
+th,
+td {
+    padding: 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid #e3e6f0;
+}
+
+thead {
+    background-color: var(--light-color);
+}
+
+th {
+    font-weight: 500;
+    color: #3a3b45;
+}
+
+tbody tr:hover td {
+    background-color: #f2f3f7;
+}
+
+/* Responsive table container */
+.table-responsive {
+    overflow-x: auto;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  8. Card Styles                                                            */
+/* -------------------------------------------------------------------------- */
+
+.table-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    word-wrap: break-word;
+    background-color: white;
+    background-clip: border-box;
+    border: 1px solid #e3e6f0;
+    border-radius: var(--border-radius);
+    margin-bottom: 1.5rem;
+    box-shadow: var(--box-shadow);
+}
+
+.table-card>.card-body {
+    padding: 1.25rem;
+    flex: 1 1 auto;
+}
+
+.table-card-header {
+    padding: 0.75rem 1.25rem;
+    margin-bottom: 0;
+    background-color: var(--light-color);
+    border-bottom: 1px solid #e3e6f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-top-left-radius: var(--border-radius);
+    border-top-right-radius: var(--border-radius);
+}
+
+.table-card-title {
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin: 0;
+    color: var(--primary-color);
+}
+
+/* -------------------------------------------------------------------------- */
+/*  9. Alert Styles                                                           */
+/* -------------------------------------------------------------------------- */
+
+.alert {
+    padding: 0.75rem 1.25rem;
+    margin-bottom: 1rem;
+    border: 1px solid transparent;
+    border-radius: var(--border-radius);
+}
+
+.alert i {
+    margin-right: 0.5rem;
+}
+
+.alert-success {
+    color: #0f5132;
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+}
+
+.alert-danger {
+    color: #842029;
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+}
+
+.alert-warning {
+    color: #664d03;
+    background-color: #fff3cd;
+    border-color: #ffeeba;
+}
+
+.alert-info {
+    color: #055160;
+    background-color: #d1ecf1;
+    border-color: #bee5eb;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  10. Footer Styles                                                          */
+/* -------------------------------------------------------------------------- */
+
+.footer {
+    background-color: white;
+    padding: 15px 20px;
+    border-top: 1px solid #e3e6f0;
+    text-align: center;
+    color: var(--secondary-color);
+    font-size: 13px;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  11. Login Page Styles                                                      */
+/* -------------------------------------------------------------------------- */
+
+.login-body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 400px;
+    padding: 2.5rem;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.login-header h2 {
+    font-weight: 600;
+    color: #3a3b45;
+}
+
+.login-header p {
+    color: var(--secondary-color);
+}
+
+.login-form .form-group {
+    margin-bottom: 1.5rem;
+}
+
+.login-form .form-label {
+    font-weight: 500;
+    color: var(--dark-color);
+}
+
+.login-footer {
+    text-align: center;
+    margin-top: 2rem;
+    color: var(--secondary-color);
+    font-size: 0.9rem;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  12. Utility Classes                                                        */
+/* -------------------------------------------------------------------------- */
+
+.mt-3 {
+    margin-top: 1rem;
+}
+
+.mb-3 {
+    margin-bottom: 1rem;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-muted {
+    color: #6c757d;
+}
+
+.text-danger {
+    color: var(--danger-color) !important;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+/* Background color utilities (moved from inline style) */
+.bg-light {
+    background-color: #f8f9fc !important;
+}
+
+.bg-success-light {
+    background-color: #e8f5e9 !important;
+}
+
+.bg-warning-light {
+    background-color: #fff3cd !important;
+}
+
+/* Progress bar styles (moved from inline style) */
+.progress {
+    background-color: #e9ecef;
+    border-radius: .375rem;
+    height: 5px;
+    overflow: hidden;
+}
+.progress-bar {
+    background-color: #007bff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: #fff;
+    text-align: center;
+    white-space: nowrap;
+    transition: width .6s ease;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  13. Responsive Design                                                      */
+/* -------------------------------------------------------------------------- */
+
+/* Medium devices (tablets, 768px and up) */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 0;
+        /* Hide sidebar on smaller screens */
+        overflow-x: hidden;
+    }
+
+    .sidebar.active {
+        width: 250px;
+        /* Show sidebar when active */
+    }
+
+    .main-content,
+    .topbar,
+    .footer {
+        margin-left: 0;
+        /* Remove sidebar margin */
+    }
+
+    .topbar.active {
+        margin-left: 250px;
+        width: calc(100% - 250px);
+    }
+
+    .footer.active {
+        margin-left: 250px;
+        width: calc(100% - 250px);
+    }
+
+    .topbar-left h1 {
+        font-size: 1.2rem;
+    }
+
+    .topbar-right {
+        flex-direction: column;
+        align-items: flex-end;
+    }
+
+    .user-info {
+        margin-bottom: 10px;
+    }
+}
+
+/* Small devices (landscape phones, 576px and up) */
+@media (max-width: 576px) {
+    .topbar {
+        padding: 10px;
+    }
+
+    .topbar-left h1 {
+        font-size: 1rem;
+    }
+
+    .user-avatar {
+        width: 30px;
+        height: 30px;
+        font-size: 0.8rem;
+    }
+
+    .user-details {
+        text-align: left;
+    }
+}
+
+/* Perbaikan Dashboard & Sidebar */
+.welcome-card {
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px;
+    border-radius: var(--border-radius);
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    position: relative;
+}
+
+.welcome-text {
+    flex: 1;
+}
+
+.welcome-text h3 {
+    color: white;
+    font-weight: 600;
+}
+
+.welcome-image {
+    width: 200px;
+    height: 150px;
+    margin-left: 30px;
+}
+
+.welcome-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--border-radius);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+@media (max-width: 768px) {
+    .welcome-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    .welcome-image {
+        margin-left: 0;
+        margin-top: 20px;
+    }
+}
